@@ -2,9 +2,9 @@
 (function() {
     const getEl = (id) => document.getElementById(id);
     
-    // [FIX] Fixed Backend API to Desktop Server (192.168.0.43)
+    // [FIX] Auto-detect backend based on access URL
     const DESKTOP_IP = "192.168.0.43";
-    const API_BASE = `http://${DESKTOP_IP}:8000`;
+    const API_BASE = window.location.hostname === "localhost" ? `http://${DESKTOP_IP}:8000` : `http://${window.location.host}`;
 
     const STATUS_MAP = {
         "uploaded": "업로드 완료", "transcribing": "텍스트 변환 중", "transcribed": "텍스트 완료",
