@@ -235,6 +235,10 @@
     }
 
     function startRecording() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert("이 브라우저는 녹음을 지원하지 않거나 보안 연결(HTTPS)이 필요합니다. chrome://flags 설정을 확인해 주세요.");
+            return;
+        }
         navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
             showView('recording-view');
             mediaRecorder = new MediaRecorder(stream); audioChunks = [];
@@ -250,7 +254,10 @@
                 const s = Math.floor((d % 60000) / 1000).toString().padStart(2, '0');
                 getEl('recording-timer').innerText = `00:00:${s}`; 
             }, 1000);
-        }).catch(() => alert("마이크 권한을 허용해 주세요."));
+        }).catch(err => {
+            console.error("Mic error:", err);
+            alert("마이크 권한을 허용해 주시거나, 브라우저 보안 설정을 확인해 주세요.");
+        });
     }
 
     function showToast(message) {
