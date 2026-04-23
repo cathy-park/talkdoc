@@ -1,0 +1,12 @@
+/Users/apple/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+INFO:     Started server process [15850]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53629 - "GET /recent HTTP/1.1" 200 OK
+Phase 1: whisperx backend/uploads/5조_0320.m4a --model tiny --language ko --output_dir backend/output --output_format json --compute_type int8 --diarize
+Phase 1 failed. Starting Phase 2 (No Diarization)...
+INFO:     127.0.0.1:53629 - "POST /upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53656 - "GET /recent HTTP/1.1" 200 OK

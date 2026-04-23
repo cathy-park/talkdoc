@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+python-multipart
+openai
+# whisperx는 시스템 수준에서 설치가 필요함: pip install whisperx

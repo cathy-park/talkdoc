@@ -1,0 +1,7 @@
+data/
+logs/
+__pycache__/
+.DS_Store
+*.wav
+*.webm
+stt_worker.py
