@@ -100,12 +100,16 @@
                         <button id="btn-down-audio" class="btn-action-v9" style="margin-left:15px; background:rgba(255,255,255,0.1);">음성 다운로드</button>
                     </div>
                 </header>
-                <div class="ws-body-v9">
-                    <div class="ws-pane-v9 left-v9">
+                <div class="workspace-tabs-v9 detail-mobile-tabs" id="workspace-tabs">
+                    <button type="button" class="workspace-tab-btn-v9 active" data-workspace-tab="transcript">음성 기록</button>
+                    <button type="button" class="workspace-tab-btn-v9" data-workspace-tab="summary">회의 요약</button>
+                </div>
+                <div class="ws-body-v9 detail-grid-v9 mobile-show-transcript">
+                    <!-- [NEW] Transcript Panel with Speaker Management Bar -->
+                    <div class="ws-pane-v9 left-v9 transcript-panel-v9" data-pane="transcript">
                         <div class="pane-head-v9">
                             <h3>음성 기록</h3>
                             <div class="pane-actions-v9">
-                                <!-- [RESTORED] Edit & Save Buttons -->
                                 <button id="btn-retry-stt" class="btn-action-v9" style="background:rgba(255,255,255,0.05); color:var(--accent-v9);">재변환</button>
                                 <button id="btn-edit-trans" class="btn-action-v9">편집</button>
                                 <button id="btn-save-trans" class="btn-action-v9 hidden" style="background:var(--accent-v9);">저장</button>
@@ -113,32 +117,57 @@
                                 <button id="btn-down-trans" class="btn-action-v9">다운로드</button>
                             </div>
                         </div>
-                        <div id="transcript-container" class="scroll-v9" style="padding-bottom:100px;"></div>
+                        <div id="speaker-mgmt-bar" class="speaker-mgmt-bar-v9" style="padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; gap:12px; flex-wrap:wrap; background:rgba(255,255,255,0.02); min-height:45px; align-items:center;">
+                            <!-- Speakers listed here: SPEAKER_00 [이름 수정] -->
+                        </div>
+                        <div class="speaker-mgmt-divider-v9"></div>
+                        <div id="transcript-container" class="scroll-v9 transcript-scroll-v9" style="padding-bottom:100px;"></div>
                     </div>
-                    <div class="ws-pane-v9 right-v9">
+                    <!-- [NEW] Summary Panel (7 Sections) -->
+                    <div class="ws-pane-v9 right-v9 summary-panel-v9" data-pane="summary">
                         <div class="card-v9">
                             <div class="card-head-v9">
                                 <h3>회의 요약</h3>
                                 <div class="pane-actions-v9">
-                                    <!-- [RESTORED] Edit & Save Buttons -->
-                                    <button id="btn-edit-sum" class="btn-action-v9">편집</button>
-                                    <button id="btn-save-sum" class="btn-action-v9 hidden" style="background:var(--accent-v9);">저장</button>
-                                    <button id="btn-copy-sum" class="btn-action-v9">복사</button>
-                                    <button id="btn-down-sum" class="btn-action-v9">다운로드</button>
-                                </div>
+                                     <button id="btn-regenerate-summary" class="btn-action-v9" style="color:var(--blue); border-color:rgba(10,132,255,0.3);">다시 생성</button>
+                                     <button id="btn-edit-sum" class="btn-action-v9">편집</button>
+                                     <button id="btn-save-sum" class="btn-action-v9 hidden" style="background:var(--accent-v9);">저장</button>
+                                     <button id="btn-copy-sum" class="btn-action-v9">복사</button>
+                                     <button id="btn-down-sum" class="btn-action-v9">다운로드</button>
+                                 </div>
                             </div>
-                            <div id="summary-content" class="card-body-v9">
-                                <p id="sum-desc" style="font-size:1.1rem; color:#fff; margin-bottom:20px;"></p>
-                                <h4 style="margin-top:20px;">회의 주제</h4>
-                                <p id="sum-topic"></p>
-                                <h4 style="margin-top:20px;">주요 내용</h4>
-                                <ul id="sum-body"></ul>
-                                <h4 style="margin-top:20px;">주요 키워드</h4>
-                                <div id="m-keywords" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                            <div id="summary-content" class="card-body-v9 scroll-v9">
+                                <section>
+                                    <h4 style="color:var(--accent-v9); font-size:0.85rem; margin-bottom:8px;">회의 목적</h4>
+                                    <p id="sum-purpose" style="margin-bottom:24px; color:rgba(255,255,255,0.9); line-height:1.6;"></p>
+                                </section>
+                                <section>
+                                    <h4 style="color:var(--accent-v9); font-size:0.85rem; margin-bottom:8px;">핵심 요약</h4>
+                                    <ul id="sum-brief" style="margin-bottom:24px; list-style:none; padding-left:0; color:rgba(255,255,255,0.8);"></ul>
+                                </section>
+                                <section>
+                                    <h4 style="font-size:0.85rem; margin-bottom:8px; opacity:0.6;">핵심 논의 포인트</h4>
+                                    <ul id="sum-disc" style="margin-bottom:24px;"></ul>
+                                </section>
+                                <section>
+                                    <h4 style="font-size:0.85rem; margin-bottom:8px; color:var(--blue);">의사결정 사항</h4>
+                                    <ul id="sum-decisions" style="margin-bottom:24px; color:var(--blue);"></ul>
+                                </section>
+                                <section>
+                                    <h4 style="font-size:0.85rem; margin-bottom:8px; color:var(--accent-v9);">실행 액션 아이템</h4>
+                                    <ul id="sum-actions" style="margin-bottom:24px; color:var(--accent-v9);"></ul>
+                                </section>
+                                <section>
+                                    <h4 style="font-size:0.85rem; margin-bottom:8px; color:#EF4444;">리스크 또는 미해결 이슈</h4>
+                                    <ul id="sum-risks" style="margin-bottom:24px; color:#EF4444; opacity:0.9;"></ul>
+                                </section>
+                                <section>
+                                    <h4 style="font-size:0.85rem; margin-bottom:12px; opacity:0.6;">핵심 키워드</h4>
+                                    <div id="m-keywords" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+                                </section>
                             </div>
                             <div id="fail-card-ws" class="hidden prominent-fail-v9">
                                 <p>요약 생성에 실패했습니다.</p>
-                                <!-- [NEW] Failure Reason Display -->
                                 <p id="sum-fail-reason" style="font-size:0.85rem; opacity:0.6; margin-top:5px;"></p>
                                 <button id="btn-retry-sum" class="btn-v9" style="margin-top:15px;">지금 다시 분석하기</button>
                             </div>
